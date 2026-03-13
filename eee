@@ -1,0 +1,107 @@
+package noseee;
+
+public class DijkstraGrafo {
+	// Programa que encuentra el camino mínimo usando el algoritmo de Dijkstra
+	// Además de mostrar la distancia mínima, también muestra el camino recorrido
+
+
+
+	    public static void main(String[] args) {
+
+	        // número de nodos del grafo
+	        int n = 6;
+
+	        // valor que representa infinito (cuando no hay conexión)
+	        int INF = 9999;
+
+	        // matriz que representa el grafo de la imagen
+	        // cada número es el costo entre nodos
+	        int grafo[][] = {
+
+	                {0,7,INF,2,INF,2},   // conexiones de V1
+	                {7,0,4,4,1,1},       // conexiones de V2
+	                {INF,4,0,INF,3,2},   // conexiones de V3
+	                {2,4,INF,0,INF,INF}, // conexiones de V4
+	                {INF,1,3,INF,0,INF}, // conexiones de V5
+	                {2,1,2,INF,INF,0}    // conexiones de V6
+	        };
+
+	        // guarda la distancia mínima desde el nodo inicial
+	        int distancia[] = new int[n];
+
+	        // indica si el nodo ya fue visitado
+	        boolean visitado[] = new boolean[n];
+
+	        // guarda de dónde viene cada nodo (para reconstruir el camino)
+	        int anterior[] = new int[n];
+
+	        // inicialización de arreglos
+	        for(int i = 0; i < n; i++)
+	        {
+	            distancia[i] = INF; // todas las distancias empiezan como infinito
+	            visitado[i] = false; // ningún nodo ha sido visitado
+	            anterior[i] = -1; // no sabemos aún de dónde viene el nodo
+	        }
+
+	        // nodo inicial (V1)
+	        distancia[0] = 0;
+
+	        // algoritmo de Dijkstra
+	        for(int i = 0; i < n; i++)
+	        {
+	            int menor = INF;
+	            int nodo = -1;
+
+	            // buscar nodo con menor distancia
+	            for(int j = 0; j < n; j++)
+	            {
+	                if(!visitado[j] && distancia[j] < menor)
+	                {
+	                    menor = distancia[j];
+	                    nodo = j;
+	                }
+	            }
+
+	            // marcar nodo como visitado
+	            visitado[nodo] = true;
+
+	            // revisar nodos vecinos
+	            for(int j = 0; j < n; j++)
+	            {
+	                if(grafo[nodo][j] != INF)
+	                {
+	                    int nueva = distancia[nodo] + grafo[nodo][j];
+
+	                    if(nueva < distancia[j])
+	                    {
+	                        distancia[j] = nueva;
+
+	                        // guardamos de dónde viene el nodo
+	                        anterior[j] = nodo;
+	                    }
+	                }
+	            }
+	        }
+
+	        // mostrar resultados
+	        System.out.println("Camino minimo desde V1:\n");
+
+	        for(int i = 0; i < n; i++)
+	        {
+	            System.out.print("V1 -> V" + (i+1) + " = " + distancia[i] + "   Camino: ");
+
+	            // imprimir el camino recorriendo el arreglo anterior
+	            int actual = i;
+
+	            while(actual != -1)
+	            {
+	                System.out.print("V" + (actual+1) + " ");
+
+	                actual = anterior[actual];
+	            }
+
+	            System.out.println();
+	        }
+
+	    }
+	}
